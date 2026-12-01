@@ -17,3 +17,12 @@ model Message {
 
   @@map("messages")
 }
+
+model Artist {
+  id String @id @default(ulid())
+
+  name  String
+  genre String
+
+  @@map("artists")
+}
