@@ -6,6 +6,7 @@ import { AppService } from './app.service';
 import { PrismaModule } from './prisma/prisma.module';
 import { ChatModule } from './chat/chat.module';
 import { ArtistModule } from './artist/artist.module';
+import { SpotifyModule } from './spotify/spotify.module';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -23,6 +24,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     PrismaModule,
     ChatModule,
     ArtistModule,
+    SpotifyModule,
   ],
   controllers: [AppController],
   providers: [AppService],
