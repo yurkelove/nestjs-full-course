@@ -8,6 +8,9 @@ import { ChatModule } from './chat/chat.module';
 import { ArtistModule } from './artist/artist.module';
 import { SpotifyModule } from './spotify/spotify.module';
 import { getSpotifyConfig } from './config/spotify.config';
+import { FileModule } from './file/file.module';
+import * as path from 'path';
+import { ServeStaticModule } from '@nestjs/serve-static';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -22,6 +25,10 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
       serviceId: 'nestjs',
     }),
+    ServeStaticModule.forRoot({
+      rootPath: path.join(__dirname, '..', 'uploads'),
+      serveRoot: '/static',
+    }),
     PrismaModule,
     ChatModule,
     ArtistModule,
@@ -30,6 +37,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       useFactory: getSpotifyConfig,
       inject: [ConfigService],
     }),
+    FileModule,
   ],
   controllers: [AppController],
   providers: [AppService],

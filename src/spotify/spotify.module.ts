@@ -35,6 +35,7 @@ export class SpotifyModule {
           useFactory: options.useFactory,
           inject: options.inject ?? [],
         },
+        SpotifyService,
       ],
       exports: [SpotifyService],
       global: true,
