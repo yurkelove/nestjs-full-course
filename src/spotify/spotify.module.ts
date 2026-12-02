@@ -1,11 +1,43 @@
-import { Global, Module } from '@nestjs/common';
-import { SpotifyService } from './spotify.service';
+import { type DynamicModule, Module } from '@nestjs/common';
+import {
+  SpotifyAsyncOptions,
+  SPotifyOptionsSymbol,
+  type SpotifyOptions,
+} from './interfaces/spotify-options.interface';
 import { HttpModule } from '@nestjs/axios';
+import { SpotifyService } from './spotify.service';
 
-@Global()
-@Module({
-  imports: [HttpModule.register({})],
-  providers: [SpotifyService],
-  exports: [SpotifyService],
-})
-export class SpotifyModule {}
+@Module({})
+export class SpotifyModule {
+  static forRoot(options: SpotifyOptions): DynamicModule {
+    return {
+      module: SpotifyModule,
+      imports: [HttpModule],
+      providers: [
+        {
+          provide: SPotifyOptionsSymbol,
+          useValue: options,
+        },
+        SpotifyService,
+      ],
+      exports: [SpotifyService],
+      global: true,
+    };
+  }
+
+  static forRootAsync(options: SpotifyAsyncOptions): DynamicModule {
+    return {
+      module: SpotifyModule,
+      imports: [HttpModule, ...(options.imports ?? [])],
+      providers: [
+        {
+          provide: SPotifyOptionsSymbol,
+          useFactory: options.useFactory,
+          inject: options.inject ?? [],
+        },
+      ],
+      exports: [SpotifyService],
+      global: true,
+    };
+  }
+}
