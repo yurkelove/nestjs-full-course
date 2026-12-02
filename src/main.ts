@@ -2,6 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule, ObserveInstrument } from './app.module';
 import { ConfigService } from '@nestjs/config';
+import { VersioningType } from '@nestjs/common';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
@@ -9,6 +10,13 @@ async function bootstrap() {
   });
 
   const config = app.get(ConfigService);
+
+  app.enableVersioning({
+    // type: VersioningType.HEADER,
+    // header: 1,
+    type: VersioningType.URI,
+    defaultVersion: '1',
+  });
 
   app.enableCors({
     origin: config.getOrThrow<string>('ALLOWED_ORIGINS').split(','),

@@ -1,7 +1,8 @@
-import { Controller, Get, Param } from '@nestjs/common';
+import { Controller, Get, Param, Version } from '@nestjs/common';
 import { AppService } from './app.service';
 
 @Controller()
+// @Controller({'version: '2})
 export class AppController {
   constructor(private readonly appService: AppService) {}
 
@@ -10,6 +11,7 @@ export class AppController {
     return this.appService.getArtist(id);
   }
 
+  // @Version('2')
   @Get('/albums/:id')
   async getAlbum(@Param('id') id: string) {
     return this.appService.getAlbum(id);
