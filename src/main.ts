@@ -10,6 +10,14 @@ async function bootstrap() {
 
   const config = app.get(ConfigService);
 
+  app.enableCors({
+    origin: config.getOrThrow<string>('ALLOWED_ORIGINS').split(','),
+    credentials: true, // Разрешение отправку куков или заголовков
+    methods: 'GET,POST,PUT,DELETE',
+    exposedHeaders: ['Set-Cookie'],
+    allowedHeaders: ['*'], // Все заголовки
+  });
+
   // const config = new DocumentBuilder()
   //   .setTitle('Nest Js Course Api')
   //   .setDescription('Api documentation')
