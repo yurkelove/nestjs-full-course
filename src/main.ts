@@ -3,11 +3,15 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule, ObserveInstrument } from './app.module';
 import { ConfigService } from '@nestjs/config';
 import { VersioningType } from '@nestjs/common';
+import { CustomLogger } from './common/logger.service';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     instrument: ObserveInstrument,
+    bufferLogs: true, // Буферизировать логи до того как будет загружен наш логгер
   });
+
+  app.useLogger(new CustomLogger());
 
   const config = app.get(ConfigService);
 
