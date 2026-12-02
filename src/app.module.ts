@@ -11,6 +11,7 @@ import { getSpotifyConfig } from './config/spotify.config';
 import { FileModule } from './file/file.module';
 import * as path from 'path';
 import { ServeStaticModule } from '@nestjs/serve-static';
+import { CronModule } from './cron/cron.module';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -38,6 +39,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       inject: [ConfigService],
     }),
     FileModule,
+    CronModule,
   ],
   controllers: [AppController],
   providers: [AppService],
